@@ -16,6 +16,9 @@
       --accent: #7a3e1d;
       --accent-hover: #5c2d13;
       --border-color: #d8cfc4;
+      --error-color: #a11a1a;
+      --error-bg: #fdf2f2;
+      --focus-ring: #1d5fa7;
     }
 
     *, *::before, *::after {
@@ -34,6 +37,12 @@
       background-color: var(--bg-page);
       overflow-x: hidden;
       overflow-wrap: break-word;
+    }
+
+    /* High-contrast keyboard focus indicator across all interactive elements */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
     }
 
     .skip-link {
@@ -106,7 +115,6 @@
     }
 
     .nav-list button:hover,
-    .nav-list button:focus,
     .nav-list button[aria-current="page"] {
       background-color: var(--accent);
     }
@@ -146,10 +154,42 @@
       cursor: pointer;
     }
 
-    .btn:hover, .btn:focus,
-    .filter-btn:hover, .filter-btn:focus {
+    .btn:hover,
+    .filter-btn:hover {
       background-color: var(--accent-hover);
       border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--accent);
+      padding: 0.5rem 0.9rem;
+      min-height: 44px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-accent-soft);
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: var(--error-color);
+      border: 1px solid var(--error-color);
+      padding: 0.35rem 0.65rem;
+      min-height: 38px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-remove:hover {
+      background-color: var(--error-bg);
     }
 
     .filter-bar {
@@ -169,7 +209,6 @@
       color: var(--text-on-dark);
     }
 
-    /* Fluid responsive grid: 1 col at 320px, up to 3-4 cols at 1200px */
     .grid-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
@@ -182,6 +221,9 @@
       border-radius: 8px;
       padding: clamp(1.15rem, 3vw, 1.5rem);
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card h3 {
@@ -197,18 +239,64 @@
       margin-top: 0;
     }
 
+    .card-actions {
+      margin-top: 1rem;
+    }
+
+    /* DOM Manipulation Feature: Dynamic Tasting Flight Tray */
+    .flight-tray {
+      margin-top: 2rem;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      padding: clamp(1.15rem, 3vw, 1.5rem);
+    }
+
+    .flight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .flight-header h3 {
+      margin: 0;
+    }
+
+    .flight-list {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .flight-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
     .calculator-section, .soft-band {
       background-color: var(--bg-accent-soft);
       padding: clamp(2rem, 5vw, 3.5rem) 0;
       border-top: 1px solid var(--border-color);
     }
 
-    /* Form controls scale cleanly from 320px single column to 1200px multi-column row */
     .calc-box, .sub-form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
       gap: 1rem;
-      align-items: end;
+      align-items: start;
       margin: 1.5rem 0;
     }
 
@@ -236,8 +324,23 @@
       color: var(--text-primary);
     }
 
+    /* Form Validation States */
+    .form-group input[aria-invalid="true"],
+    .form-group select[aria-invalid="true"] {
+      border: 2px solid var(--error-color);
+      background-color: var(--error-bg);
+    }
+
+    .field-error {
+      color: var(--error-color);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 1.25em;
+    }
+
     .calc-box .btn, .sub-form .btn {
       width: 100%;
+      margin-top: 1.85rem;
     }
 
     .result-banner {
@@ -245,6 +348,12 @@
       border-left: 5px solid var(--accent);
       padding: 1rem 1.25rem;
       border-radius: 4px;
+    }
+
+    .result-banner.error-banner {
+      border-left-color: var(--error-color);
+      background-color: var(--error-bg);
+      color: var(--error-color);
     }
 
     .steps-list {
@@ -266,7 +375,24 @@
 
     .hidden { display: none; }
 
-    /* Small mobile adjustments (320px - 480px) */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .calc-box .btn, .sub-form .btn {
+        margin-top: 0.25rem;
+      }
+    }
+
     @media (max-width: 480px) {
       .header-inner {
         flex-direction: column;
@@ -285,12 +411,12 @@
       }
 
       .hero .btn,
-      .filter-bar .filter-btn {
+      .filter-bar .filter-btn,
+      .flight-header .btn-remove {
         width: 100%;
       }
     }
 
-    /* Large desktop enhancements (1200px+) */
     @media (min-width: 1200px) {
       .container {
         max-width: 1160px;
@@ -301,7 +427,7 @@
       }
 
       .sub-form {
-        grid-template-columns: 1.3fr 1.1fr 0.9fr 1fr auto;
+        grid-template-columns: 1.2fr 1fr 0.9fr 1.1fr auto;
       }
     }
   </style>
@@ -338,20 +464,54 @@
         <h2>Current Seasonal Roasts</h2>
         <div class="grid-cards">
           <article class="card">
-            <h3>Ethiopia Yirgacheffe</h3>
-            <p class="meta">Washed Process &bull; Light Roast</p>
-            <p>Bright floral aromatics with tasting notes of bergamot, white peach, and honeyed lemon tea. Best suited for pour-over brewing.</p>
+            <div>
+              <h3>Ethiopia Yirgacheffe</h3>
+              <p class="meta">Washed Process &bull; Light Roast</p>
+              <p>Bright floral aromatics with tasting notes of bergamot, white peach, and honeyed lemon tea. Best suited for pour-over brewing.</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-secondary add-flight-btn" data-roast="Ethiopia Yirgacheffe" data-notes="Light Roast • Bergamot & White Peach" aria-pressed="false">
+                + Add to Tasting Flight
+              </button>
+            </div>
           </article>
+
           <article class="card">
-            <h3>Colombia Huila</h3>
-            <p class="meta">Honey Process &bull; Medium Roast</p>
-            <p>Rich caramel body balanced with crisp red apple acidity and a lingering toasted almond finish. Versatile for drip or espresso.</p>
+            <div>
+              <h3>Colombia Huila</h3>
+              <p class="meta">Honey Process &bull; Medium Roast</p>
+              <p>Rich caramel body balanced with crisp red apple acidity and a lingering toasted almond finish. Versatile for drip or espresso.</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-secondary add-flight-btn" data-roast="Colombia Huila" data-notes="Medium Roast • Caramel & Red Apple" aria-pressed="false">
+                + Add to Tasting Flight
+              </button>
+            </div>
           </article>
+
           <article class="card">
-            <h3>Sumatra Mandheling</h3>
-            <p class="meta">Wet-Hulled &bull; Dark Roast</p>
-            <p>Full-bodied and low-acid with deep notes of dark cocoa, cedar spice, and brown sugar. Ideal for French press or cold brew.</p>
+            <div>
+              <h3>Sumatra Mandheling</h3>
+              <p class="meta">Wet-Hulled &bull; Dark Roast</p>
+              <p>Full-bodied and low-acid with deep notes of dark cocoa, cedar spice, and brown sugar. Ideal for French press or cold brew.</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-secondary add-flight-btn" data-roast="Sumatra Mandheling" data-notes="Dark Roast • Dark Cocoa & Cedar" aria-pressed="false">
+                + Add to Tasting Flight
+              </button>
+            </div>
           </article>
+        </div>
+
+        <!-- DOM MANIPULATION FEATURE: Keyboard-accessible Tasting Flight Builder -->
+        <div class="flight-tray" aria-labelledby="flight-heading">
+          <div class="flight-header">
+            <h3 id="flight-heading">Saturday Cupping Flight (<span id="flight-count">0</span>/3 Selected)</h3>
+            <button type="button" id="clear-flight-btn" class="btn-remove hidden">Clear Flight</button>
+          </div>
+          <p id="flight-empty-msg" class="meta">Select up to 3 roasts above to build your free Saturday 10:00 AM tasting flight.</p>
+          <ul id="flight-list" class="flight-list"></ul>
+          <div id="flight-live" class="sr-only" role="status" aria-live="polite"></div>
         </div>
       </section>
 
@@ -360,10 +520,22 @@
           <h2>Pour-Over Brew Ratio Calculator</h2>
           <p>Dial in your morning cup using our standard 1:16 coffee-to-water golden ratio.</p>
 
-          <form id="brew-form" class="calc-box">
+          <!-- FORM VALIDATION FEATURE: Accessible validation with novalidate, aria-invalid, aria-describedby, and focus management -->
+          <form id="brew-form" class="calc-box" novalidate>
             <div class="form-group">
               <label for="cups-input">Number of 8 oz Cups (1 to 10):</label>
-              <input type="number" id="cups-input" name="cups" min="1" max="10" value="2" required>
+              <input
+                type="number"
+                id="cups-input"
+                name="cups"
+                min="1"
+                max="10"
+                step="1"
+                value="2"
+                aria-describedby="cups-error"
+                aria-invalid="false"
+                required>
+              <span id="cups-error" class="field-error" aria-live="polite"></span>
             </div>
 
             <div class="form-group">
@@ -373,6 +545,7 @@
                 <option value="16" selected>Standard (1:16 ratio)</option>
                 <option value="14">Strong (1:14 ratio)</option>
               </select>
+              <span class="field-error" aria-hidden="true"></span>
             </div>
 
             <button type="submit" class="btn">Calculate Recipe</button>
@@ -396,46 +569,58 @@
 
       <section class="container section-padding">
         <div class="filter-bar" role="group" aria-label="Filter menu items">
-          <button type="button" class="filter-btn active" data-filter="all">All Items</button>
-          <button type="button" class="filter-btn" data-filter="coffee">Espresso &amp; Brew</button>
-          <button type="button" class="filter-btn" data-filter="bakery">Fresh Bakery</button>
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Items</button>
+          <button type="button" class="filter-btn" data-filter="coffee" aria-pressed="false">Espresso &amp; Brew</button>
+          <button type="button" class="filter-btn" data-filter="bakery" aria-pressed="false">Fresh Bakery</button>
         </div>
 
         <div class="grid-cards" id="menu-grid">
           <article class="card menu-item" data-category="coffee">
-            <h3>Honey Oat Cortado</h3>
-            <p class="meta">$4.50 &bull; Espresso</p>
-            <p>Double shot of our Colombia Huila espresso cut with velvety steamed oat milk and a touch of local wildflower honey.</p>
+            <div>
+              <h3>Honey Oat Cortado</h3>
+              <p class="meta">$4.50 &bull; Espresso</p>
+              <p>Double shot of our Colombia Huila espresso cut with velvety steamed oat milk and a touch of local wildflower honey.</p>
+            </div>
           </article>
 
           <article class="card menu-item" data-category="coffee">
-            <h3>Kyoto Slow-Drip Cold Brew</h3>
-            <p class="meta">$5.00 &bull; Cold Coffee</p>
-            <p>Brewed drop-by-drop over 12 hours for a syrupy, chocolate-forward finish served over hand-chipped ice.</p>
+            <div>
+              <h3>Kyoto Slow-Drip Cold Brew</h3>
+              <p class="meta">$5.00 &bull; Cold Coffee</p>
+              <p>Brewed drop-by-drop over 12 hours for a syrupy, chocolate-forward finish served over hand-chipped ice.</p>
+            </div>
           </article>
 
           <article class="card menu-item" data-category="coffee">
-            <h3>Hand-Poured V60</h3>
-            <p class="meta">$5.25 &bull; Filter Coffee</p>
-            <p>Brewed to order using your choice of our current single-origin seasonal roasts.</p>
+            <div>
+              <h3>Hand-Poured V60</h3>
+              <p class="meta">$5.25 &bull; Filter Coffee</p>
+              <p>Brewed to order using your choice of our current single-origin seasonal roasts.</p>
+            </div>
           </article>
 
           <article class="card menu-item" data-category="bakery">
-            <h3>Cardamom Morning Bun</h3>
-            <p class="meta">$4.25 &bull; Vegetarian</p>
-            <p>Flaky laminated brioche dough swirled with freshly ground green cardamom, orange zest, and raw cane sugar.</p>
+            <div>
+              <h3>Cardamom Morning Bun</h3>
+              <p class="meta">$4.25 &bull; Vegetarian</p>
+              <p>Flaky laminated brioche dough swirled with freshly ground green cardamom, orange zest, and raw cane sugar.</p>
+            </div>
           </article>
 
           <article class="card menu-item" data-category="bakery">
-            <h3>Brown Butter Banana Bread</h3>
-            <p class="meta">$3.75 &bull; Nut-Free</p>
-            <p>Baked every morning with roasted ripe bananas, browned cultured butter, and flaky sea salt.</p>
+            <div>
+              <h3>Brown Butter Banana Bread</h3>
+              <p class="meta">$3.75 &bull; Nut-Free</p>
+              <p>Baked every morning with roasted ripe bananas, browned cultured butter, and flaky sea salt.</p>
+            </div>
           </article>
 
           <article class="card menu-item" data-category="bakery">
-            <h3>Tahini Chocolate Chip Cookie</h3>
-            <p class="meta">$3.50 &bull; Vegan</p>
-            <p>Crisp edges with a chewy center made from sesame tahini, 70% dark chocolate chunks, and maple syrup.</p>
+            <div>
+              <h3>Tahini Chocolate Chip Cookie</h3>
+              <p class="meta">$3.50 &bull; Vegan</p>
+              <p>Crisp edges with a chewy center made from sesame tahini, 70% dark chocolate chunks, and maple syrup.</p>
+            </div>
           </article>
         </div>
       </section>
@@ -464,27 +649,35 @@
         <h2>12 oz Single-Origin &amp; Blend Bags</h2>
         <div class="grid-cards">
           <article class="card">
-            <h3>Ethiopia Yirgacheffe (12 oz)</h3>
-            <p class="meta">$19.00 &bull; Elevation: 2,050 MASL</p>
-            <p>Grown by smallholder farmers in Gedeb. Clean, tea-like clarity with jasmine, bergamot, and white peach.</p>
+            <div>
+              <h3>Ethiopia Yirgacheffe (12 oz)</h3>
+              <p class="meta">$19.00 &bull; Elevation: 2,050 MASL</p>
+              <p>Grown by smallholder farmers in Gedeb. Clean, tea-like clarity with jasmine, bergamot, and white peach.</p>
+            </div>
           </article>
 
           <article class="card">
-            <h3>Colombia Huila (12 oz)</h3>
-            <p class="meta">$18.00 &bull; Elevation: 1,800 MASL</p>
-            <p>Caturra and Castillo varietals dried on raised beds. Balanced sweetness of panela cane, red apple, and toasted almond.</p>
+            <div>
+              <h3>Colombia Huila (12 oz)</h3>
+              <p class="meta">$18.00 &bull; Elevation: 1,800 MASL</p>
+              <p>Caturra and Castillo varietals dried on raised beds. Balanced sweetness of panela cane, red apple, and toasted almond.</p>
+            </div>
           </article>
 
           <article class="card">
-            <h3>Sumatra Mandheling (12 oz)</h3>
-            <p class="meta">$18.50 &bull; Elevation: 1,500 MASL</p>
-            <p>Traditional Giling Basah wet-hulled lot. Heavy velvet body with baker's chocolate, cedar, and warm baking spice.</p>
+            <div>
+              <h3>Sumatra Mandheling (12 oz)</h3>
+              <p class="meta">$18.50 &bull; Elevation: 1,500 MASL</p>
+              <p>Traditional Giling Basah wet-hulled lot. Heavy velvet body with baker's chocolate, cedar, and warm baking spice.</p>
+            </div>
           </article>
 
           <article class="card">
-            <h3>Elm Street House Espresso (12 oz)</h3>
-            <p class="meta">$17.50 &bull; Medium-Dark Blend</p>
-            <p>Our daily bar staple blending washed Colombia and natural Brazil for syrupy crema, hazelnut, and bittersweet cocoa.</p>
+            <div>
+              <h3>Elm Street House Espresso (12 oz)</h3>
+              <p class="meta">$17.50 &bull; Medium-Dark Blend</p>
+              <p>Our daily bar staple blending washed Colombia and natural Brazil for syrupy crema, hazelnut, and bittersweet cocoa.</p>
+            </div>
           </article>
         </div>
       </section>
@@ -494,7 +687,7 @@
           <h2>Build a Recurring Coffee Subscription</h2>
           <p>Save 10% on every bag and get free local delivery or nationwide shipping. Pause or skip any week.</p>
 
-          <form id="sub-form" class="sub-form">
+          <form id="sub-form" class="sub-form" novalidate>
             <div class="form-group">
               <label for="sub-roast">Roast Selection:</label>
               <select id="sub-roast" name="roast">
@@ -583,40 +776,192 @@
       window.scrollTo(0, 0);
     }
 
-    document.getElementById('brew-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      const cups = parseInt(document.getElementById('cups-input').value, 10);
-      const ratio = parseInt(document.getElementById('strength-select').value, 10);
-      const resultBox = document.getElementById('brew-result');
+    /* ==========================================================================
+       1. DOM MANIPULATION FEATURE: Keyboard-Accessible Tasting Flight Builder
+       ========================================================================== */
+    const flightRoasts = new Map();
+    const flightList = document.getElementById('flight-list');
+    const flightCount = document.getElementById('flight-count');
+    const flightEmptyMsg = document.getElementById('flight-empty-msg');
+    const clearFlightBtn = document.getElementById('clear-flight-btn');
+    const flightLive = document.getElementById('flight-live');
+    const addFlightButtons = document.querySelectorAll('.add-flight-btn');
 
-      if (isNaN(cups) || cups < 1 || cups > 10) {
-        resultBox.textContent = 'Please enter a valid number of cups between 1 and 10.';
+    function renderFlight(announcement = '', focusTarget = null) {
+      flightList.innerHTML = '';
+      flightCount.textContent = flightRoasts.size;
+
+      if (flightRoasts.size === 0) {
+        flightEmptyMsg.classList.remove('hidden');
+        clearFlightBtn.classList.add('hidden');
+      } else {
+        flightEmptyMsg.classList.add('hidden');
+        clearFlightBtn.classList.remove('hidden');
+
+        flightRoasts.forEach((notes, roastName) => {
+          const li = document.createElement('li');
+          li.className = 'flight-item';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.innerHTML = `<strong>${roastName}</strong> &mdash; ${notes}`;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'btn-remove';
+          removeBtn.textContent = 'Remove';
+          removeBtn.setAttribute('aria-label', `Remove ${roastName} from tasting flight`);
+
+          removeBtn.addEventListener('click', () => {
+            const items = Array.from(flightList.querySelectorAll('.btn-remove'));
+            const removedIndex = items.indexOf(removeBtn);
+            flightRoasts.delete(roastName);
+
+            // Manage focus predictably for keyboard users when an element is removed from the DOM
+            const matchingAddBtn = Array.from(addFlightButtons).find(
+              (btn) => btn.getAttribute('data-roast') === roastName
+            );
+
+            renderFlight(`${roastName} removed from tasting flight.`, () => {
+              const remainingRemoves = flightList.querySelectorAll('.btn-remove');
+              if (remainingRemoves.length > 0) {
+                const nextIndex = Math.min(removedIndex, remainingRemoves.length - 1);
+                remainingRemoves[nextIndex].focus();
+              } else if (matchingAddBtn) {
+                matchingAddBtn.focus();
+              }
+            });
+          });
+
+          li.appendChild(labelSpan);
+          li.appendChild(removeBtn);
+          flightList.appendChild(li);
+        });
+      }
+
+      // Sync toggle state on all card buttons
+      addFlightButtons.forEach((btn) => {
+        const roast = btn.getAttribute('data-roast');
+        const isSelected = flightRoasts.has(roast);
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.textContent = isSelected ? '✓ Added to Flight' : '+ Add to Tasting Flight';
+      });
+
+      if (announcement) {
+        flightLive.textContent = announcement;
+      }
+
+      if (typeof focusTarget === 'function') {
+        focusTarget();
+      }
+    }
+
+    addFlightButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const roast = btn.getAttribute('data-roast');
+        const notes = btn.getAttribute('data-notes');
+
+        if (flightRoasts.has(roast)) {
+          flightRoasts.delete(roast);
+          renderFlight(`${roast} removed from tasting flight.`);
+        } else if (flightRoasts.size < 3) {
+          flightRoasts.set(roast, notes);
+          renderFlight(`${roast} added to tasting flight. ${flightRoasts.size} of 3 selected.`);
+        }
+      });
+    });
+
+    clearFlightBtn.addEventListener('click', () => {
+      flightRoasts.clear();
+      renderFlight('Tasting flight cleared.', () => {
+        if (addFlightButtons.length > 0) {
+          addFlightButtons[0].focus();
+        }
+      });
+    });
+
+    /* ==========================================================================
+       2. FORM VALIDATION FEATURE: Keyboard & Screen-Reader Accessible Validation
+       ========================================================================== */
+    const brewForm = document.getElementById('brew-form');
+    const cupsInput = document.getElementById('cups-input');
+    const cupsError = document.getElementById('cups-error');
+    const resultBox = document.getElementById('brew-result');
+
+    function validateCupsField() {
+      const rawValue = cupsInput.value.trim();
+      const parsedValue = Number(rawValue);
+      let errorMessage = '';
+
+      if (rawValue === '') {
+        errorMessage = 'Please enter the number of cups (1 to 10).';
+      } else if (!Number.isInteger(parsedValue)) {
+        errorMessage = 'Please enter a whole number of cups without decimals.';
+      } else if (parsedValue < 1 || parsedValue > 10) {
+        errorMessage = 'Cup count must be between 1 and 10.';
+      }
+
+      if (errorMessage) {
+        cupsInput.setAttribute('aria-invalid', 'true');
+        cupsError.textContent = errorMessage;
+        return { valid: false, message: errorMessage };
+      }
+
+      cupsInput.setAttribute('aria-invalid', 'false');
+      cupsError.textContent = '';
+      return { valid: true, value: parsedValue };
+    }
+
+    // Real-time error clearing once corrected
+    cupsInput.addEventListener('input', () => {
+      if (cupsInput.getAttribute('aria-invalid') === 'true') {
+        validateCupsField();
+      }
+    });
+
+    brewForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const validation = validateCupsField();
+
+      if (!validation.valid) {
+        resultBox.classList.add('error-banner');
+        resultBox.textContent = `Could not calculate recipe: ${validation.message}`;
+        cupsInput.focus();
         return;
       }
 
+      const cups = validation.value;
+      const ratio = parseInt(document.getElementById('strength-select').value, 10);
       const waterGrams = cups * 240;
       const coffeeGrams = Math.round(waterGrams / ratio);
+
+      resultBox.classList.remove('error-banner');
       resultBox.innerHTML =
         `For <strong>${cups} ${cups === 1 ? 'cup' : 'cups'}</strong> at a <strong>1:${ratio} ratio</strong>, use <strong>${coffeeGrams}g of coffee</strong> and <strong>${waterGrams}g (ml) of water</strong>.`;
     });
 
+    /* Menu Category Filter */
     const filterButtons = document.querySelectorAll('.filter-btn');
     const menuItems = document.querySelectorAll('.menu-item');
 
     filterButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        filterButtons.forEach((btn) => btn.classList.remove('active'));
+        filterButtons.forEach((btn) => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-pressed', 'false');
+        });
         button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
         const category = button.getAttribute('data-filter');
 
         menuItems.forEach((item) => {
           item.style.display = (category === 'all' || item.getAttribute('data-category') === category)
-            ? 'block'
+            ? 'flex'
             : 'none';
         });
       });
     });
 
+    /* Subscription Calculator */
     document.getElementById('sub-form').addEventListener('submit', function (event) {
       event.preventDefault();
       const roastSelect = document.getElementById('sub-roast');
